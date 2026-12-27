@@ -17,6 +17,13 @@ jobs:
           mkdir -p app/src/main/java/com/example/kar
           cp AndroidManifest.xml app/src/main/
           cp MainActivity.java KarServisi.java app/src/main/java/com/example/kar/
+          mkdir -p app/src/main/res/xml
+          cat > app/src/main/res/xml/gozu.xml <<'SON'
+          <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+              android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewScrolled"
+              android:accessibilityFeedbackType="feedbackGeneric"
+              android:canRetrieveWindowContent="true"/>
+          SON
           cat > settings.gradle <<'SON'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
